@@ -1,0 +1,6 @@
+train : C:\Users\vidye\OneDrive\Desktop\PythonFile\AI\train
+val : C:\Users\vidye\OneDrive\Desktop\PythonFile\AI\Val
+
+nc : 1
+
+names: ['pencil']

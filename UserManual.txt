@@ -1,0 +1,90 @@
+
+
+On Anaconda import: 
+
+	pip install ultralytics
+
+	pip install label-studio
+		To Active : 
+			label-studio
+		
+	To Check GPU is active if you Train in your local computer: 
+		>> import torch
+		>> torch.cuda.is_avalable()
+		True/False
+		
+		if False : Download "pytorch.org"
+		
+		
+		
+	LABEL STUDIO: 
+	
+		Upload the photos to label studio : 
+		and Download the .zip file 
+		
+			It will generate the image-label-classes.txt
+			
+			
+		
+File Structure:
+
+	├───train
+	│   ├───images
+	│   │       1.jpg
+	│   └───labels
+	│           1.txt
+	└───Val
+		├───images
+		│       1.jpg
+		└───labels
+				1.txt
+
+If you want to Train in the Google colab then : 
+
+	link : https://colab.research.google.com/github/EdjeElectronics/Train-and-Deploy-YOLO-Models/blob/main/Train_YOLO_Models.ipynb#scrollTo=V17UjYU5ZQdR
+
+Download the Best.pt Folder from the Train Folder that is you Main Train file 
+
+
+Save the best.pt file to the main folder as "yolov11_custome.pt"
+
+yolov11n.pt -> Download file from google
+
+dataset_custom.yoml : 
+	train : #Set the Train Path
+	Val : #Set the Val Path
+	
+	nc : # How many classes
+	Name : ['# name of the classes','']
+	
+
+For Train the AI from Command Line:
+	"yolo detect train model="yolov11n.pt" data="dataset_custom.yoml" epochs=100 imgsz=640 workers=0 device=0 batch=8"
+	
+For Predict Model: 
+	"yolo detect predict model="yolov11_custome.pt" source="imagename.jpg\Video""
+
+
+
+	Tips for Training 5000 Images: 
+
+GPU Needed: 5000 images can still train on a single 8GB+ GPU (batch size 16–32).
+
+Use Pretrained Weights: Don’t start from scratch, always use yolov8n.pt, yolov8m.pt, etc.
+
+Augmentation: YOLO has built-in augmentations (rotation, flip, scale). Helps when dataset is 5k.
+
+Validation Split: Keep 80% train, 20% val. (e.g., 4000 train, 1000 val).
+
+Resume Training: If training stops, you can resume:
+
+yolo train resume model=last.pt
+
+! Images Folder name and Label Folder file name should be same
+
+Referance Link :
+ 
+https://chatgpt.com/s/t_68ad3626fc08819197868a5077eefd6e
+
+https://chatgpt.com/s/t_68ad3626fc08819197868a5077eefd6e
+
